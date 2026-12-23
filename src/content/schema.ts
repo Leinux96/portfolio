@@ -54,6 +54,8 @@ export const siteContentSchema = z.object({
     services: z.string(),
     contact: z.string(),
     downloadCv: z.string(),
+    themeToLight: z.string(),
+    themeToDark: z.string(),
   }),
   hero: z.object({
     kicker: z.string(),
@@ -63,6 +65,17 @@ export const siteContentSchema = z.object({
     stats: z.array(statSchema).length(3),
     ctaPrimary: z.string(),
     ctaSecondary: z.string(),
+  }),
+  phoneDemo: z.object({
+    title: z.string(),
+    steps: z.array(z.object({ label: z.string(), meta: z.string() })).length(4),
+    done: z.string(),
+  }),
+  k9sDemo: z.object({
+    ariaLabel: z.string(),
+    commandHint: z.string(),
+    sameLimitsHint: z.string(),
+    rolloutDone: z.string(),
   }),
   sections: z.object({
     work: z.object({
