@@ -53,9 +53,9 @@ export default function Hero({ locale }: { locale: Locale }) {
         </div>
 
         <div className="hidden flex-col items-center gap-6 lg:flex">
-          <PhoneDemo />
+          <PhoneDemo locale={locale} />
           <div className="w-full max-w-90">
-            <K9sDemo />
+            <K9sDemo locale={locale} />
           </div>
         </div>
       </div>

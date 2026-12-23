@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Moon, Sun } from 'lucide-react'
+import { getContent } from '#/lib/i18n'
+import type { Locale } from '#/content/schema'
 
 type Theme = 'dark' | 'light'
 
@@ -9,7 +11,8 @@ function applyTheme(theme: Theme) {
   document.documentElement.style.colorScheme = theme
 }
 
-export default function ThemeToggle() {
+export default function ThemeToggle({ locale }: { locale: Locale }) {
+  const t = getContent(locale)
   const [theme, setTheme] = useState<Theme>('dark')
 
   useEffect(() => {
@@ -26,8 +29,7 @@ export default function ThemeToggle() {
     window.localStorage.setItem('theme', next)
   }
 
-  const label =
-    theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'
+  const label = theme === 'dark' ? t.nav.themeToLight : t.nav.themeToDark
 
   return (
     <button

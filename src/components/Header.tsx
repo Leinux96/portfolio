@@ -51,7 +51,7 @@ export default function Header({ locale }: { locale: Locale }) {
           >
             {other}
           </Link>
-          <ThemeToggle />
+          <ThemeToggle locale={locale} />
         </div>
       </nav>
     </header>

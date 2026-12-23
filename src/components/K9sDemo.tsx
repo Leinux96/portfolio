@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
+import { getContent } from '#/lib/i18n'
 import { cn } from '#/lib/utils'
+import type { Locale } from '#/content/schema'
 
 type PodName = 'auth' | 'payments' | 'copilot' | 'iot-compliance'
 type PodStatus = 'Running' | 'CrashLoopBackOff' | 'ContainerCreating'
@@ -65,7 +67,8 @@ const DEPLOY_STATIC = [
   { name: 'iot-compliance', age: '12d' },
 ] as const
 
-export default function K9sDemo() {
+export default function K9sDemo({ locale }: { locale: Locale }) {
+  const t = getContent(locale).k9sDemo
   const [pods, setPods] = useState(INITIAL_PODS)
   const [view, setView] = useState<View>('pods')
   const [cursor, setCursor] = useState(2)
@@ -78,8 +81,8 @@ export default function K9sDemo() {
 
   const timers = useRef<Array<ReturnType<typeof setTimeout>>>([])
   useEffect(() => {
-    const t = timers.current
-    return () => t.forEach(clearTimeout)
+    const pending = timers.current
+    return () => pending.forEach(clearTimeout)
   }, [])
   const after = (ms: number, fn: () => void) => {
     timers.current.push(setTimeout(fn, ms))
@@ -210,7 +213,7 @@ export default function K9sDemo() {
   return (
     <div
       role="application"
-      aria-label="k9s demo — arrows navigate, l logs, ctrl-d delete pod, : command mode"
+      aria-label={t.ariaLabel}
       tabIndex={0}
       onKeyDown={onKeyDown}
       className="k9s mono cursor-default text-[0.6rem] leading-[1.6] outline-none focus-visible:ring-1 focus-visible:ring-[var(--accent-line)]"
@@ -227,7 +230,7 @@ export default function K9sDemo() {
           &gt; :{cmdBuffer}
           <span className="animate-pulse">▊</span>
           <span className="ml-2 text-[var(--ink-faint)]">
-            try :deploy or :pods — enter to run
+            {t.commandHint}
           </span>
         </p>
       ) : null}
@@ -427,12 +430,12 @@ export default function K9sDemo() {
         ) : null}
         {stage === 'recrash' && pods[copilotIndex].status === 'CrashLoopBackOff' ? (
           <span className="text-amber-400">
-            same limits, same OOM — fix the deployment: :deploy
+            {t.sameLimitsHint}
           </span>
         ) : null}
         {stage === 'green' ? (
           <span className="text-[var(--accent)]">
-            ✓ rollout complete — prod is green
+            ✓ {t.rolloutDone}
           </span>
         ) : null}
       </div>

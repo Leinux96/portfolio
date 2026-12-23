@@ -14,6 +14,8 @@ export const en: SiteContent = siteContentSchema.parse({
     services: 'Services',
     contact: 'Contact',
     downloadCv: 'Download CV',
+    themeToLight: 'Switch to light theme',
+    themeToDark: 'Switch to dark theme',
   },
   hero: {
     kicker: 'Senior Product Engineer',
@@ -28,6 +30,23 @@ export const en: SiteContent = siteContentSchema.parse({
     ],
     ctaPrimary: 'See the work',
     ctaSecondary: 'Get in touch',
+  },
+  phoneDemo: {
+    title: 'Daily inspection',
+    steps: [
+      { label: 'Cold room B — 3.2 °C', meta: 'within range' },
+      { label: 'Attachments uploaded', meta: '3 photos' },
+      { label: 'Signature captured', meta: 'inspector' },
+      { label: 'Synced when back online', meta: 'queue: 0' },
+    ],
+    done: 'Inspection closed — synced to backoffice',
+  },
+  k9sDemo: {
+    ariaLabel:
+      'k9s demo — arrows navigate, l logs, ctrl-d delete pod, : command mode',
+    commandHint: 'try :deploy or :pods — enter to run',
+    sameLimitsHint: 'same limits, same OOM — fix the deployment: :deploy',
+    rolloutDone: 'rollout complete — prod is green',
   },
   sections: {
     work: {
