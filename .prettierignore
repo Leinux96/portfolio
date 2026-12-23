@@ -1,3 +1,6 @@
 package-lock.json
 pnpm-lock.yaml
 yarn.lock
+
+# Google verification file: must stay byte for byte identical
+public/google*.html
