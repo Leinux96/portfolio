@@ -25,7 +25,10 @@ export const it: SiteContent = siteContentSchema.parse({
       'Costruisco e modernizzo software in produzione end-to-end: app React Native sul campo, frontend web React 19, microservizi Java e la piattaforma AWS sotto — senza rompere quello che già funziona.',
     stats: [
       { value: '7+', label: 'anni di software in produzione' },
-      { value: '650', label: 'punti vendita su una piattaforma gestita end-to-end' },
+      {
+        value: '650',
+        label: 'punti vendita su una piattaforma gestita end-to-end',
+      },
       { value: '12', label: 'release Kubernetes gestite su EKS' },
     ],
     ctaPrimary: 'Guarda il lavoro',
@@ -45,7 +48,8 @@ export const it: SiteContent = siteContentSchema.parse({
     ariaLabel:
       'demo di k9s — frecce per navigare, l per i log, ctrl-d per eliminare il pod, : per la modalità comandi',
     commandHint: 'prova :deploy o :pods — invio per eseguire',
-    sameLimitsHint: 'stessi limiti, stesso OOM — correggi il deployment: :deploy',
+    sameLimitsHint:
+      'stessi limiti, stesso OOM — correggi il deployment: :deploy',
     rolloutDone: 'rollout completato — prod è verde',
   },
   sections: {
@@ -149,7 +153,8 @@ export const it: SiteContent = siteContentSchema.parse({
     {
       id: 'iot-cold-chain',
       kicker: 'IoT end-to-end',
-      title: 'Monitoraggio catena del freddo: dalla scelta della sonda al pod in produzione',
+      title:
+        'Monitoraggio catena del freddo: dalla scelta della sonda al pod in produzione',
       context:
         'La compliance alimentare richiede il monitoraggio continuo delle temperature di frigoriferi e celle in ogni punto vendita. Ho ideato la soluzione IoT aziendale e gestito l\u2019intera catena — inclusa la scelta della sonda fisica e del fornitore, fino all\u2019installazione dell\u2019hardware in loco.',
       problem:

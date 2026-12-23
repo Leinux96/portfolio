@@ -54,7 +54,10 @@ export default function CaseStudies({ locale }: { locale: Locale }) {
                           key={item}
                           className="flex gap-2 text-sm leading-relaxed text-[var(--ink)]"
                         >
-                          <span aria-hidden className="mono text-[var(--accent)]">
+                          <span
+                            aria-hidden
+                            className="mono text-[var(--accent)]"
+                          >
                             ✓
                           </span>
                           {item}

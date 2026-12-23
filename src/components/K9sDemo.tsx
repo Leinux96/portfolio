@@ -24,10 +24,34 @@ type View = 'pods' | 'deploy' | 'logs' | 'edit'
 type Stage = 'crash' | 'recrash' | 'rollout' | 'green'
 
 const INITIAL_PODS: Pod[] = [
-  { name: 'auth', id: 'auth-7f9cd4', ready: '1/1', status: 'Running', restarts: 0 },
-  { name: 'payments', id: 'payments-5d21af', ready: '1/1', status: 'Running', restarts: 0 },
-  { name: 'copilot', id: 'copilot-b7a394', ready: '0/1', status: 'CrashLoopBackOff', restarts: 4 },
-  { name: 'iot-compliance', id: 'iot-compliance-91ef', ready: '1/1', status: 'Running', restarts: 0 },
+  {
+    name: 'auth',
+    id: 'auth-7f9cd4',
+    ready: '1/1',
+    status: 'Running',
+    restarts: 0,
+  },
+  {
+    name: 'payments',
+    id: 'payments-5d21af',
+    ready: '1/1',
+    status: 'Running',
+    restarts: 0,
+  },
+  {
+    name: 'copilot',
+    id: 'copilot-b7a394',
+    ready: '0/1',
+    status: 'CrashLoopBackOff',
+    restarts: 4,
+  },
+  {
+    name: 'iot-compliance',
+    id: 'iot-compliance-91ef',
+    ready: '1/1',
+    status: 'Running',
+    restarts: 0,
+  },
 ]
 
 const LOGS: Record<PodName, string[]> = {
@@ -103,7 +127,12 @@ export default function K9sDemo({ locale }: { locale: Locale }) {
   function deletePod() {
     setConfirmDelete(false)
     setStage('recrash')
-    patchCopilot({ id: 'copilot-f2a9c1', status: 'ContainerCreating', ready: '0/1', restarts: 0 })
+    patchCopilot({
+      id: 'copilot-f2a9c1',
+      status: 'ContainerCreating',
+      ready: '0/1',
+      restarts: 0,
+    })
     after(900, () => patchCopilot({ status: 'Running', ready: '1/1' }))
     after(2300, () =>
       patchCopilot({ status: 'CrashLoopBackOff', ready: '0/1', restarts: 1 }),
@@ -114,7 +143,12 @@ export default function K9sDemo({ locale }: { locale: Locale }) {
      a rollout: new ReplicaSet, new pod, streaming startup logs. */
   function applyEdit() {
     setStage('rollout')
-    patchCopilot({ id: ROLLOUT_POD_ID, status: 'ContainerCreating', ready: '0/1', restarts: 0 })
+    patchCopilot({
+      id: ROLLOUT_POD_ID,
+      status: 'ContainerCreating',
+      ready: '0/1',
+      restarts: 0,
+    })
     setCursor(copilotIndex)
     setView('logs')
     const tick = (n: number) => {
@@ -229,14 +263,10 @@ export default function K9sDemo({ locale }: { locale: Locale }) {
         <p className="m-0 mt-1 text-[var(--accent)]">
           &gt; :{cmdBuffer}
           <span className="animate-pulse">▊</span>
-          <span className="ml-2 text-[var(--ink-faint)]">
-            {t.commandHint}
-          </span>
+          <span className="ml-2 text-[var(--ink-faint)]">{t.commandHint}</span>
         </p>
       ) : null}
-      {cmdError ? (
-        <p className="m-0 mt-1 text-red-400">{cmdError}</p>
-      ) : null}
+      {cmdError ? <p className="m-0 mt-1 text-red-400">{cmdError}</p> : null}
       {confirmDelete ? (
         <p className="m-0 mt-1 text-amber-400">
           Delete pod {selected.id}? (y/n)
@@ -286,7 +316,11 @@ export default function K9sDemo({ locale }: { locale: Locale }) {
         ) : view === 'deploy' ? (
           <div className="pt-1">
             <p className="m-0 whitespace-pre px-2 text-[var(--ink-faint)]">
-              {'NAME'.padEnd(17) + 'READY'.padEnd(7) + 'UP-TO-DATE'.padEnd(12) + 'AVAILABLE'.padEnd(11)}AGE
+              {'NAME'.padEnd(17) +
+                'READY'.padEnd(7) +
+                'UP-TO-DATE'.padEnd(12) +
+                'AVAILABLE'.padEnd(11)}
+              AGE
             </p>
             {DEPLOY_STATIC.map((dep, i) => {
               const pod = pods[i]
@@ -405,7 +439,9 @@ export default function K9sDemo({ locale }: { locale: Locale }) {
             <span>ctrl-d</span> delete
           </button>
         ) : null}
-        {view === 'deploy' && selected.name === 'copilot' && stage !== 'green' ? (
+        {view === 'deploy' &&
+        selected.name === 'copilot' &&
+        stage !== 'green' ? (
           <button
             type="button"
             className="k9s-key k9s-key-alert"
@@ -428,15 +464,12 @@ export default function K9sDemo({ locale }: { locale: Locale }) {
             <span>esc</span> back
           </button>
         ) : null}
-        {stage === 'recrash' && pods[copilotIndex].status === 'CrashLoopBackOff' ? (
-          <span className="text-amber-400">
-            {t.sameLimitsHint}
-          </span>
+        {stage === 'recrash' &&
+        pods[copilotIndex].status === 'CrashLoopBackOff' ? (
+          <span className="text-amber-400">{t.sameLimitsHint}</span>
         ) : null}
         {stage === 'green' ? (
-          <span className="text-[var(--accent)]">
-            ✓ {t.rolloutDone}
-          </span>
+          <span className="text-[var(--accent)]">✓ {t.rolloutDone}</span>
         ) : null}
       </div>
     </div>
