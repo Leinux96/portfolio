@@ -36,7 +36,7 @@ export default function Header({ locale }: { locale: Locale }) {
 
         <div className="ml-auto flex items-center gap-2">
           <a
-            href={site.cvPath}
+            href={site.cvPath[locale]}
             download
             className="chip hidden transition hover:border-[var(--accent-line)] hover:text-[var(--ink)] sm:inline-flex"
           >

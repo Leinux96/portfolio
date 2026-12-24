@@ -44,7 +44,7 @@ export default function Contact({ locale }: { locale: Locale }) {
               LinkedIn
             </a>
           ) : null}
-          <a href={site.cvPath} download className="btn btn-ghost">
+          <a href={site.cvPath[locale]} download className="btn btn-ghost">
             <FileDown size={15} />
             {s.cvLabel}
           </a>

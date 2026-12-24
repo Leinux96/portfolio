@@ -19,7 +19,7 @@ src/
   components/  # Page sections (Hero, CaseStudies, Projects, Skills, Services, Contact)
   routes/      # / (EN) and /it (IT), SEO head + hreflang per route
 cv/            # CV source (markdown) + print stylesheet
-scripts/       # build-cv.sh: cv/cv.md -> public/cv/*.pdf (pandoc + headless Chrome)
+scripts/       # build-cv.sh: cv/cv.md + cv/cv.en.md -> public/cv/*.pdf (pandoc + headless Chrome)
 ```
 
 ## Commands
@@ -29,7 +29,7 @@ pnpm dev        # dev server on :3000
 pnpm build      # production build + prerender to .output/public
 pnpm preview    # preview the production build
 pnpm lint       # eslint
-pnpm build:cv   # regenerate the CV PDF (requires pandoc + Google Chrome)
+pnpm build:cv   # regenerate the CV PDFs, one per language (requires pandoc + Google Chrome)
 pnpm deploy     # build + wrangler deploy (requires Node >= 22 and `wrangler login`)
 ```
 
