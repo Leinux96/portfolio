@@ -67,4 +67,12 @@ describe('Experience', () => {
       expect(siteContentSchema.safeParse(content).success).toBe(false)
     }
   })
+
+  it('accepts a single job but not an empty list', () => {
+    const content = getContent('en')
+    const accepts = (experience: typeof content.experience) =>
+      siteContentSchema.safeParse({ ...content, experience }).success
+    expect(accepts(content.experience.slice(0, 1))).toBe(true)
+    expect(accepts([])).toBe(false)
+  })
 })
