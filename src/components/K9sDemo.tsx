@@ -177,6 +177,8 @@ export default function K9sDemo({ locale }: { locale: Locale }) {
   }
 
   function onKeyDown(e: React.KeyboardEvent) {
+    // Tab always moves focus, in every mode
+    if (e.key === 'Tab') return
     if (cmdMode) {
       if (e.key === 'Enter') runCommand(cmdBuffer)
       else if (e.key === 'Escape') {
@@ -194,6 +196,13 @@ export default function K9sDemo({ locale }: { locale: Locale }) {
       e.preventDefault()
       return
     }
+    // Enter on an inner button is that button's click, not a shortcut
+    if (
+      e.key === 'Enter' &&
+      e.target instanceof Element &&
+      e.target.closest('button')
+    )
+      return
     switch (e.key) {
       case ':':
         setCmdMode(true)
