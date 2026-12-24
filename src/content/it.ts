@@ -34,6 +34,20 @@ export const it: SiteContent = siteContentSchema.parse({
     ctaPrimary: 'Guarda il lavoro',
     ctaSecondary: 'Contattami',
   },
+  experience: [
+    {
+      company: 'Biorsaf',
+      role: 'Senior Fullstack Engineer',
+      period: 'Maggio 2025 — oggi',
+      note: 'Anche Product Owner per un periodo, oggi Scrum Master.',
+    },
+    {
+      company: 'Rexolcom',
+      role: 'Software Engineer (poi Senior)',
+      period: '2018 — Maggio 2025',
+      note: 'Prodotti enterprise per food safety, HACCP e compliance.',
+    },
+  ],
   phoneDemo: {
     title: 'Ispezione giornaliera',
     steps: [

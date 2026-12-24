@@ -16,7 +16,7 @@ Built with the same stack described in the case studies: **TanStack Start + Reac
 ```
 src/
   content/     # Zod schema + EN/IT dictionaries + site config (email, links)
-  components/  # Page sections (Hero, CaseStudies, Projects, Skills, Services, Contact)
+  components/  # Page sections (Hero, Experience, CaseStudies, Projects, Skills, Services, Contact)
   routes/      # / (EN) and /it (IT), SEO head + hreflang per route
 cv/            # CV source (markdown) + print stylesheet
 scripts/       # build-cv.sh: cv/cv.md + cv/cv.en.md -> public/cv/*.pdf (pandoc + headless Chrome)
@@ -37,6 +37,8 @@ pnpm deploy     # build + wrangler deploy (requires Node >= 22 and `wrangler log
 
 All copy lives in `src/content/en.ts` and `src/content/it.ts`, validated against
 `src/content/schema.ts` at module load — a missing translation fails the build, not production.
+Companies, roles and dates in `experience` repeat `cv/cv.md` and `cv/cv.en.md`: change them together
+(`pnpm test` compares them).
 Links and contact info live in `src/content/site.ts`.
 
 ## Deploy
