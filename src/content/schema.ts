@@ -8,6 +8,13 @@ const statSchema = z.object({
   label: z.string(),
 })
 
+const experienceSchema = z.object({
+  company: z.string(),
+  role: z.string(),
+  period: z.string(),
+  note: z.string(),
+})
+
 const caseStudySchema = z.object({
   id: z.string(),
   kicker: z.string(),
@@ -66,6 +73,8 @@ export const siteContentSchema = z.object({
     ctaPrimary: z.string(),
     ctaSecondary: z.string(),
   }),
+  /* Same companies, roles and periods as cv/cv.md and cv/cv.en.md */
+  experience: z.array(experienceSchema).min(1),
   phoneDemo: z.object({
     title: z.string(),
     steps: z.array(z.object({ label: z.string(), meta: z.string() })).length(4),

@@ -3,6 +3,7 @@ import GravityGrid from './GravityGrid'
 import Header from './Header'
 import Footer from './Footer'
 import Hero from './Hero'
+import Experience from './Experience'
 import CaseStudies from './CaseStudies'
 import Projects from './Projects'
 import Skills from './Skills'
@@ -31,6 +32,7 @@ export default function Page({ locale }: { locale: Locale }) {
       <Header locale={locale} />
       <main className="page-wrap">
         <Hero locale={locale} />
+        <Experience locale={locale} />
         <CaseStudies locale={locale} />
         <Projects locale={locale} />
         <Skills locale={locale} />
