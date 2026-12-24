@@ -1,3 +1,5 @@
+import type { Locale } from './schema'
+
 // Global site config. TODO(leonardo): add LinkedIn when ready.
 export const site = {
   name: 'Leonardo Chiaramonti',
@@ -5,5 +7,8 @@ export const site = {
   email: 'leochiaramonti@gmail.com',
   github: 'https://github.com/Leinux96',
   linkedin: undefined as string | undefined,
-  cvPath: '/cv/Leonardo_Chiaramonti_CV.pdf',
+  cvPath: {
+    en: '/cv/Leonardo_Chiaramonti_CV_EN.pdf',
+    it: '/cv/Leonardo_Chiaramonti_CV.pdf',
+  } satisfies Record<Locale, string>,
 }
