@@ -6,7 +6,7 @@ export default function CountUp({ value }: { value: string }) {
   const target = match ? Number(match[1]) : 0
   const suffix = match ? match[2] : ''
   const { ref, inView } = useInView<HTMLSpanElement>(0.4)
-  const [current, setCurrent] = useState(0)
+  const [current, setCurrent] = useState(target)
 
   useEffect(() => {
     if (!inView) return
@@ -29,10 +29,6 @@ export default function CountUp({ value }: { value: string }) {
 
   if (!match) return <span>{value}</span>
 
-  return (
-    <span ref={ref}>
-      {current}
-      {suffix}
-    </span>
-  )
+  // One text node: two would put a comment between number and suffix in the HTML
+  return <span ref={ref}>{`${current}${suffix}`}</span>
 }
