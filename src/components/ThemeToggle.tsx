@@ -11,13 +11,29 @@ function applyTheme(theme: Theme) {
   document.documentElement.style.colorScheme = theme
 }
 
+// Browsers set to block site data throw on any access to localStorage.
+function readStoredTheme(): Theme {
+  try {
+    return window.localStorage.getItem('theme') === 'light' ? 'light' : 'dark'
+  } catch {
+    return 'dark'
+  }
+}
+
+function storeTheme(theme: Theme) {
+  try {
+    window.localStorage.setItem('theme', theme)
+  } catch {
+    // The theme still changes, it is just not remembered.
+  }
+}
+
 export default function ThemeToggle({ locale }: { locale: Locale }) {
   const t = getContent(locale)
   const [theme, setTheme] = useState<Theme>('dark')
 
   useEffect(() => {
-    const stored = window.localStorage.getItem('theme')
-    const initial: Theme = stored === 'light' ? 'light' : 'dark'
+    const initial = readStoredTheme()
     setTheme(initial)
     applyTheme(initial)
   }, [])
@@ -26,7 +42,7 @@ export default function ThemeToggle({ locale }: { locale: Locale }) {
     const next: Theme = theme === 'dark' ? 'light' : 'dark'
     setTheme(next)
     applyTheme(next)
-    window.localStorage.setItem('theme', next)
+    storeTheme(next)
   }
 
   const label = theme === 'dark' ? t.nav.themeToLight : t.nav.themeToDark
