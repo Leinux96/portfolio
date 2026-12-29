@@ -43,39 +43,42 @@
   --radius: 0.625rem;
 }
 
-.dark {
-  --bg: #0a0e13;
-  --bg-raise: #0e141b;
-  --panel: rgba(230, 240, 245, 0.035);
-  --panel-strong: rgba(230, 240, 245, 0.06);
-  --line: rgba(230, 240, 245, 0.1);
-  --line-strong: rgba(230, 240, 245, 0.2);
-  --ink: #e6edf1;
-  --ink-soft: #9fb0b8;
-  --ink-faint: #6e7f88;
-  --accent: #5eead4;
-  --accent-soft: rgba(94, 234, 212, 0.08);
-  --accent-line: rgba(94, 234, 212, 0.3);
-  --grid-line: rgba(230, 240, 245, 0.03);
+/* Dark colors are for the screen only: paper always gets the light theme */
+@media not print {
+  .dark {
+    --bg: #0a0e13;
+    --bg-raise: #0e141b;
+    --panel: rgba(230, 240, 245, 0.035);
+    --panel-strong: rgba(230, 240, 245, 0.06);
+    --line: rgba(230, 240, 245, 0.1);
+    --line-strong: rgba(230, 240, 245, 0.2);
+    --ink: #e6edf1;
+    --ink-soft: #9fb0b8;
+    --ink-faint: #6e7f88;
+    --accent: #5eead4;
+    --accent-soft: rgba(94, 234, 212, 0.08);
+    --accent-line: rgba(94, 234, 212, 0.3);
+    --grid-line: rgba(230, 240, 245, 0.03);
 
-  --background: var(--bg);
-  --foreground: var(--ink);
-  --card: var(--bg-raise);
-  --card-foreground: var(--ink);
-  --popover: var(--bg-raise);
-  --popover-foreground: var(--ink);
-  --primary: var(--accent);
-  --primary-foreground: #08110f;
-  --secondary: var(--panel);
-  --secondary-foreground: var(--ink);
-  --muted: var(--panel);
-  --muted-foreground: var(--ink-soft);
-  --accent-foreground: var(--ink);
-  --destructive: oklch(0.396 0.141 25.723);
-  --destructive-foreground: oklch(0.637 0.237 25.331);
-  --border: var(--line);
-  --input: var(--line);
-  --ring: var(--accent-line);
+    --background: var(--bg);
+    --foreground: var(--ink);
+    --card: var(--bg-raise);
+    --card-foreground: var(--ink);
+    --popover: var(--bg-raise);
+    --popover-foreground: var(--ink);
+    --primary: var(--accent);
+    --primary-foreground: #08110f;
+    --secondary: var(--panel);
+    --secondary-foreground: var(--ink);
+    --muted: var(--panel);
+    --muted-foreground: var(--ink-soft);
+    --accent-foreground: var(--ink);
+    --destructive: oklch(0.396 0.141 25.723);
+    --destructive-foreground: oklch(0.637 0.237 25.331);
+    --border: var(--line);
+    --input: var(--line);
+    --ring: var(--accent-line);
+  }
 }
 
 @theme inline {
@@ -523,11 +526,13 @@ a {
   );
 }
 
-.dark .proj-ouroboros {
-  --pj-accent: #5eead4;
-  --pj-gold: #fbbf24;
-  --pj-line: rgba(94, 234, 212, 0.22);
-  --pj-soft: rgba(45, 212, 191, 0.08);
+@media not print {
+  .dark .proj-ouroboros {
+    --pj-accent: #5eead4;
+    --pj-gold: #fbbf24;
+    --pj-line: rgba(94, 234, 212, 0.22);
+    --pj-soft: rgba(45, 212, 191, 0.08);
+  }
 }
 
 .ouro-ring {
@@ -593,10 +598,12 @@ a {
   border-radius: 22px;
 }
 
-.dark .proj-addiction {
-  --pj-accent: #7dd3fc;
-  --pj-line: rgba(125, 211, 252, 0.2);
-  --pj-soft: rgba(125, 211, 252, 0.07);
+@media not print {
+  .dark .proj-addiction {
+    --pj-accent: #7dd3fc;
+    --pj-line: rgba(125, 211, 252, 0.2);
+    --pj-soft: rgba(125, 211, 252, 0.07);
+  }
 }
 
 .ecg {
@@ -636,42 +643,44 @@ a {
   );
 }
 
-.dark .proj-babayaga {
-  --pj-accent: #c4b5fd;
-  --pj-gold: #d4b06a;
-  --pj-line: rgba(196, 181, 253, 0.22);
-  --pj-soft: rgba(139, 92, 246, 0.12);
-  --pj-bg-art:
-    radial-gradient(
-      1.2px 1.2px at 18% 22%,
-      rgba(230, 220, 255, 0.55),
-      transparent 100%
-    ),
-    radial-gradient(
-      1px 1px at 68% 12%,
-      rgba(230, 220, 255, 0.4),
-      transparent 100%
-    ),
-    radial-gradient(
-      1.4px 1.4px at 86% 38%,
-      rgba(212, 176, 106, 0.5),
-      transparent 100%
-    ),
-    radial-gradient(
-      1px 1px at 38% 8%,
-      rgba(230, 220, 255, 0.35),
-      transparent 100%
-    ),
-    radial-gradient(
-      1px 1px at 55% 30%,
-      rgba(230, 220, 255, 0.3),
-      transparent 100%
-    ),
-    radial-gradient(
-      360px 260px at 50% 0%,
-      rgba(139, 92, 246, 0.14),
-      transparent 72%
-    );
+@media not print {
+  .dark .proj-babayaga {
+    --pj-accent: #c4b5fd;
+    --pj-gold: #d4b06a;
+    --pj-line: rgba(196, 181, 253, 0.22);
+    --pj-soft: rgba(139, 92, 246, 0.12);
+    --pj-bg-art:
+      radial-gradient(
+        1.2px 1.2px at 18% 22%,
+        rgba(230, 220, 255, 0.55),
+        transparent 100%
+      ),
+      radial-gradient(
+        1px 1px at 68% 12%,
+        rgba(230, 220, 255, 0.4),
+        transparent 100%
+      ),
+      radial-gradient(
+        1.4px 1.4px at 86% 38%,
+        rgba(212, 176, 106, 0.5),
+        transparent 100%
+      ),
+      radial-gradient(
+        1px 1px at 38% 8%,
+        rgba(230, 220, 255, 0.35),
+        transparent 100%
+      ),
+      radial-gradient(
+        1px 1px at 55% 30%,
+        rgba(230, 220, 255, 0.3),
+        transparent 100%
+      ),
+      radial-gradient(
+        360px 260px at 50% 0%,
+        rgba(139, 92, 246, 0.14),
+        transparent 72%
+      );
+  }
 }
 
 /* Tarot inner frame */
@@ -861,6 +870,45 @@ a {
     width: 68%;
   }
   .reveal-visible .ecg path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Paper and PDF: every section, dark text on white */
+@media print {
+  :root {
+    --bg: #ffffff;
+    /* The theme script sets it inline */
+    color-scheme: light !important;
+  }
+  /* A running transition would print the colors of the screen */
+  *,
+  ::before,
+  ::after {
+    transition: none !important;
+  }
+  .no-print {
+    display: none;
+  }
+  body::after {
+    display: none;
+  }
+  /* Browsers leave backgrounds out: white text would vanish */
+  .btn-primary {
+    background: transparent;
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+  .reveal .xp-fill {
+    animation: none;
+    width: 68%;
+  }
+  .reveal .ecg path {
     animation: none;
     stroke-dashoffset: 0;
   }

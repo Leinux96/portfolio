@@ -17,7 +17,7 @@ export default function Header({ locale }: { locale: Locale }) {
   ]
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[var(--line)] bg-[color-mix(in_oklab,var(--bg)_86%,transparent)] backdrop-blur-lg">
+    <header className="no-print sticky top-0 z-50 border-b border-[var(--line)] bg-[color-mix(in_oklab,var(--bg)_86%,transparent)] backdrop-blur-lg">
       <nav className="page-wrap flex items-center gap-4 py-3">
         <Link
           to={localeHome(locale)}
