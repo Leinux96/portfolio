@@ -212,7 +212,7 @@ export default function GravityGrid() {
     <canvas
       ref={canvasRef}
       aria-hidden
-      className="pointer-events-none fixed left-0 top-0 -z-10"
+      className="no-print pointer-events-none fixed left-0 top-0 -z-10"
     />
   )
 }
